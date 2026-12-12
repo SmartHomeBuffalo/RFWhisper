@@ -1,0 +1,25 @@
+name: Build Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Scarica codice
+        uses: actions/checkout@v4
+
+      - name: Installa Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Compila per Windows
+        run: cargo build --release
+
+      - name: Impacchetta eseguibile
+        uses: actions/upload-artifact@v4
+        with:
+          name: rfwhisper-windows
+          path: |
+            target/release/*.exe
+            target/release/*.dll
